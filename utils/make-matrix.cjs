@@ -16,10 +16,9 @@ function walk(suite) {
       : s.file.includes('errors') ? 'Error Handling'
       : s.file.includes('areas') ? 'Collection Areas'
       : 'Login';
-    const priority = /log in|login|submit|without|unknown|masked|server error|logout|continue/i.test(s.title)
-      ? 'High'
-      : /mobile|tablet|desktop|title|brand|explains|heading|shows|destination/i.test(s.title)
-      ? 'Low' : 'Medium';
+      const low = /mobile|tablet|desktop|title|brand|explains|heading|destination|Full Name|Email Address|Confirm Password field/i;
+      const high = /log in|submit|without|unknown|masked|server error|logout|continue|sign-in form|valid login/i;
+      const priority = low.test(s.title) ? 'Low' : high.test(s.title) ? 'High' : 'Medium';
     rows.push(`| ${id} | ${s.title} | ${area} | ${priority} | tests/${s.file} |`);
   }
   (suite.suites || []).forEach(walk);
